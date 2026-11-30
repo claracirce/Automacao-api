@@ -1,12 +1,12 @@
 import { test, expect, TestInfo } from '@playwright/test';
 import { LoginPage } from '../pages/login_page';
 import { HomePage } from '../pages/home_page';
-import { KathflixApi } from '../api_helper/kathflix_api';
+import { ADMIN, KathflixApi } from '../api_helper/kathflix_api';
 
 const SENHA_USUARIO_TESTE = 'Senha123'
 
 // Apenas os cenários listados aqui (pelo nome do texto) precisam de um usuário criado
-const CENARIOS_COM_USUARIO = ['login com sucesso']
+const CENARIOS_COM_USUARIO = ['login com sucesso', 'acessar perfil']
 
 let loginPage: LoginPage
 let homePage: HomePage
@@ -30,11 +30,33 @@ test.beforeEach(async ({page}, testInfo) => {
     await loginPage.acessarSite()
 })
 
+test.afterEach(async ({page}, testInfo) => {
+    if(precisaDeUsuario(testInfo)) {
+        await api.limparPorPrefixo(prefixo)
+    }
+
+})
+
+
 test('login com sucesso', async({page}) => {
     //ACT
     await loginPage.login(creatUser, SENHA_USUARIO_TESTE)
     //ASSERT
     await expect(page).toHaveURL(/home.html/)
     await expect(homePage.username).toHaveText(`Usuário Automacao`)
+})
+
+test('login com senha inválida', async({page}) => {
+
+    await loginPage.login(ADMIN.email, 'senhaerrada')
+    await expect(loginPage.error).toHaveText('E-mail ou senha inválidos')
+})
+
+test('acessar perfil', async({page}) => {
+    await loginPage.login(creatUser, SENHA_USUARIO_TESTE)
+    await expect(page).toHaveURL(/home.html/)
+    await expect(homePage.proile).toBeVisible()
+    await homePage.acessarPerfil()
+    await expect(page).toHaveURL(/profile.html/)
 })
 

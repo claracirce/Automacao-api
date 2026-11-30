@@ -45,7 +45,7 @@ export class ApiBase {
      put<T = any>(path: string, json?: json){
         return this.request<T>('PUT', path, json)
     }
-     delet<T = any>(path: string, json?: json){
+     delete<T = any>(path: string, json?: json){
         return this.request<T>('DELET', path, json)
     }
 }
