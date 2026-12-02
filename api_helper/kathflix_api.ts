@@ -2,7 +2,7 @@ import { ApiBase, json } from "./common_api.js";
 import { catalogoPage } from "../pages/catalogo.page.js";
 import { filme } from "../TesteDataAdmin/filmes.js";
 
-export const BASE_URL = process.env.KATHFLIX_URL ?? 'http://localhost:3000'
+export const BASE_URL = 'http://localhost:3000'
 export const ADMIN = {email: 'admin@kathflix.com', password: 'admin123'}
 
 export class KathflixApi extends ApiBase {
@@ -43,20 +43,16 @@ export class KathflixApi extends ApiBase {
 
     // Remove usuários que começam com o prefixo.
     limparPorPrefixo(prefixo: string) {
-        return this.delete('/api/test/clearup', {prefix: prefixo})
+        return this.delete('/api/test/cleanup', {prefix: prefixo})
     }
 
     criarTitulo(filme: json){
-        return this.post('/api/adimin/titles', {filme})
+        return this.post<{ id:number} >('/api/adimin/titles', filme)
 
     }
 
-    removeTitulo(prefixo: string){
-        return this.delete('/api/adimin/titles', {prefix: prefixo})
-    }
-
-    favoritarFilme(filme: json){
-        return this.post('/api/favorites', {filme})
+    removeTitulo(id: number){
+        return this.delete('/api/adimin/titles/${id')
     }
 
 }
