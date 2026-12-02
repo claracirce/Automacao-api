@@ -21,7 +21,7 @@ export class ApiBase {
     }
     protected async request<T = any> (method: string, path: string, json?: json): Promise<T> {
         const headers: Record<string, string> = {}
-        if(this.token) headers['Autorization'] = `Bearer ${this.token}`
+        if(this.token) headers['Authorization'] = `Bearer ${this.token}`
         if(json !== undefined) headers['Content-Type'] = 'application/json'
 
         const response = await fetch(`${this.baseUrl}${path}`, {
@@ -46,6 +46,6 @@ export class ApiBase {
         return this.request<T>('PUT', path, json)
     }
      delete<T = any>(path: string, json?: json){
-        return this.request<T>('DELET', path, json)
+        return this.request<T>('DELETE', path, json)
     }
 }

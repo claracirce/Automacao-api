@@ -47,12 +47,12 @@ export class KathflixApi extends ApiBase {
     }
 
     criarTitulo(filme: json){
-        return this.post<{ id:number} >('/api/adimin/titles', filme)
+        return this.post<{ id:number} >('/api/admin/titles', filme)
 
     }
 
     removeTitulo(id: number){
-        return this.delete('/api/adimin/titles/${id')
+        return this.delete(`/api/admin/titles/${id}`)
     }
 
 }

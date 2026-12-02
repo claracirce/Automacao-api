@@ -60,29 +60,31 @@ test('acessar perfil', async({page}) => {
     await expect(page).toHaveURL(/profile.html/)
 })
 
-// let idFilme: number
-// let catagolo: catalogoPage
+ let idFilme: number
+ let catagolo: catalogoPage
 
-// test.beforeAll(async ({page}, testInfo) => {
+ test.beforeAll(async () => {
 
-//     await api.loginAdmin
+    await api.loginAdmin()
     
-//     const resposta = await api.criarTitulo(filme)
-//     idFilme = resposta.id
-// })
+    const resposta = await api.criarTitulo(filme)
+    idFilme = resposta.id
+})
 
-// test.afterAll(async ({page}, testInfo) => {
+ test.afterAll(async () => {
 
-//     if(idFilme !== undefined){
-//         await api.removeTitulo(idFilme)
-//     }
+    if(idFilme !== undefined){
+         await api.removeTitulo(idFilme)
+     }
 
-// })
+ })
 
-// test('verificar se o catalogo está preenchido', async ({page}) => {
-//     await page.goto('http://localhost:3000')
+ test('verificar se o catalogo está preenchido', async ({page}) => {
+     await page.goto('http://localhost:3000')
 
-//     const mensagem = page.getByAltText('Nenhum título encontrado')
+     const mensagem = page.getByAltText('Nenhum título encontrado')
 
-//     await expect(mensagem).toBeHidden()
-// })
+     await expect(mensagem).toBeHidden()
+
+
+ })
