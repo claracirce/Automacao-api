@@ -71,7 +71,7 @@ test('acessar perfil', async({page}) => {
     idFilme = resposta.id
 })
 
- test.afterAll(async () => {
+  test.afterAll(async () => {
 
     if(idFilme !== undefined){
          await api.removeTitulo(idFilme)
@@ -88,3 +88,12 @@ test('acessar perfil', async({page}) => {
 
 
  })
+test('favoritar Tarzan', async ({ page }) => {
+    await loginPage.login(ADMIN.email, ADMIN.password)
+
+    await expect(page).toHaveURL(/home.html/)
+
+    catagolo = new catalogoPage(page)
+
+    await catagolo.favoritarFilme()
+})

@@ -1,6 +1,7 @@
-import {Page, Locator} from "@playwright/test";
+import {Page, Locator, expect } from "@playwright/test";
 import { LoginPage } from "./login_page";
 import { filme } from "../TesteDataAdmin/filmes";
+
 
 export class catalogoPage {
 
@@ -24,7 +25,18 @@ export class catalogoPage {
         await this.page.getByPlaceholder('Buscar').fill('Tarzan')
     }
 
-    async favoritarFilme(){
-        await this.favorito.click()
-    }
-}
+   //  async favoritarFilme(){
+  //       await this.favorito.click()
+  //   }
+
+ async favoritarFilme() {
+    const cardTarzan = this.page.locator('article.card').filter({
+        hasText: 'Tarzan'
+    }).first()
+
+    await expect(cardTarzan).toBeVisible()
+
+    const botaoFavorito = cardTarzan.locator('#fav-toggle')
+
+    await botaoFavorito.click()
+}}
