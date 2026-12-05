@@ -31,7 +31,7 @@ test.beforeEach(async ({page}, testInfo) => {
     await loginPage.acessarSite()
 })
 
-test.afterEach(async ({page}, testInfo) => {
+test.afterEach(async ({}, testInfo) => {
     if(precisaDeUsuario(testInfo)) {
         await api.limparPorPrefixo(prefixo)
     }
@@ -71,23 +71,41 @@ test('acessar perfil', async({page}) => {
     idFilme = resposta.id
 })
 
-  test.afterAll(async () => {
+  test.afterAll(async ({}) => {
 
-    if(idFilme !== undefined){
-         await api.removeTitulo(idFilme)
-     }
-
+    if (idFilme !== undefined) {
+        await api.removerTitulo(idFilme)
+    }
+    
  })
 
  test('verificar se o catalogo está preenchido', async ({page}) => {
-     await page.goto('http://localhost:3000')
+    await loginPage.login(ADMIN.email, ADMIN.password)
+    await expect(page).toHaveURL(/home.html/)
 
-     const mensagem = page.getByAltText('Nenhum título encontrado')
+    const mensagem = page.getByText('Nenhum título encontrado')
 
      await expect(mensagem).toBeHidden()
 
+ })
+
+ test('Verificar cadastro de filme via API', async ({page}) => {
+
+    await loginPage.login(ADMIN.email, ADMIN.password)
+    await expect(page).toHaveURL(/home.html/)
+
+    catagolo = new catalogoPage(page)
+
+    await catagolo.buscarFilme(filme.title)
+
+    const card = page.locator('article.card').filter({
+        hasText: filme.title
+    }).first()
+
+    await expect(card).toBeVisible()
 
  })
+
 test('favoritar Tarzan', async ({ page }) => {
     await loginPage.login(ADMIN.email, ADMIN.password)
 

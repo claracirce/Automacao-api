@@ -51,8 +51,8 @@ export class KathflixApi extends ApiBase {
 
     }
 
-    removeTitulo(id: number){
-        return this.delete(`/api/admin/titles/${id}`)
+    removerTitulo(id: number){
+        return this.delete<void>(`/api/admin/titles/${id}`)
     }
 
 }
